@@ -1,0 +1,1286 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#101827">
+  <title>Madrid Concert Model — Interactive</title>
+  <meta
+    name="description"
+    content="Интерактивная финансово-операционная модель концертного проекта в Мадриде."
+  >
+  <link rel="stylesheet" href="styles.css?v=4.0">
+  <script src="app.js?v=4.0" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержанию</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Навигация по модели">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div>
+          <div class="eyebrow">MADRID / 2026</div>
+          <div class="brand-name">Concert Model</div>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <a class="nav-link is-active" href="#overview"><span>01</span> Обзор</a>
+        <a class="nav-link" href="#economics"><span>02</span> Экономика</a>
+        <a class="nav-link" href="#demand"><span>03</span> Спрос и реклама</a>
+        <a class="nav-link" href="#partners"><span>04</span> Партнеры и фонд</a>
+        <a class="nav-link" href="#taxes"><span>05</span> Налоги</a>
+        <a class="nav-link" href="#scenarios"><span>06</span> Сценарии</a>
+        <a class="nav-link" href="#market"><span>07</span> Рынок и electronic</a>
+        <a class="nav-link" href="#methodology"><span>08</span> Методология</a>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div>
+          <strong>Модель v4.0</strong>
+          <span>Обновлено 27 июня 2026</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button class="mobile-menu" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <div>
+          <div class="eyebrow">ФИНАНСОВО-ОПЕРАЦИОННАЯ МОДЕЛЬ</div>
+          <h1>Концертный проект в Мадриде</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="button button-secondary" type="button" id="exportCsv">Экспорт CSV</button>
+          <button class="button button-primary" type="button" id="printApp">Печать / PDF</button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <section class="control-panel" aria-labelledby="controls-title">
+          <div class="control-panel-head">
+            <div>
+              <div class="section-kicker">КОНФИГУРАЦИЯ</div>
+              <h2 id="controls-title">Параметры события</h2>
+            </div>
+            <button class="icon-button" type="button" id="toggleControls" aria-label="Свернуть параметры" aria-expanded="true">
+              <span aria-hidden="true">−</span>
+            </button>
+          </div>
+
+          <div class="viability-legend" aria-label="Легенда жизнеспособности значений слайдеров">
+            <span><i class="viability-dot viability-risk"></i>K &lt; 1,00</span>
+            <span><i class="viability-dot viability-borderline"></i>K 1,00–1,15</span>
+            <span><i class="viability-dot viability-safe"></i>K ≥ 1,15</span>
+          </div>
+
+          <div class="controls-body" id="controlsBody">
+            <fieldset class="control-group">
+              <legend>Зал и продажи</legend>
+
+              <label class="range-control" for="capacity">
+                <span class="control-label">
+                  <span>Вместимость</span>
+                  <output id="capacityOutput" for="capacity">800 мест</output>
+                </span>
+                <input id="capacity" name="capacity" type="range" min="30" max="2000" step="10" value="800">
+                <span class="range-limits"><span>30</span><span>2 000</span></span>
+              </label>
+
+              <label class="range-control" for="rent">
+                <span class="control-label">
+                  <span>Аренда за место</span>
+                  <output id="rentOutput" for="rent">10 €</output>
+                </span>
+                <input id="rent" name="rent" type="range" min="2" max="35" step="1" value="10">
+                <span class="range-limits"><span>2 €</span><span>35 €</span></span>
+              </label>
+
+              <label class="range-control" for="ticketPrice">
+                <span class="control-label">
+                  <span>Цена билета с IVA</span>
+                  <output id="ticketPriceOutput" for="ticketPrice">45 €</output>
+                </span>
+                <input id="ticketPrice" name="ticketPrice" type="range" min="5" max="100" step="1" value="45">
+                <span class="range-limits"><span>5 €</span><span>100 €</span></span>
+              </label>
+
+              <label class="range-control" for="occupancy">
+                <span class="control-label">
+                  <span>Заполняемость</span>
+                  <output id="occupancyOutput" for="occupancy">70%</output>
+                </span>
+                <input id="occupancy" name="occupancy" type="range" min="5" max="100" step="1" value="70">
+                <span class="range-limits"><span>5%</span><span>100%</span></span>
+              </label>
+
+              <label class="range-control" for="events">
+                <span class="control-label">
+                  <span>Концертов в месяц</span>
+                  <output id="eventsOutput" for="events">4</output>
+                </span>
+                <input id="events" name="events" type="range" min="1" max="8" step="1" value="4">
+                <span class="range-limits"><span>1</span><span>8</span></span>
+              </label>
+            </fieldset>
+
+            <fieldset class="control-group">
+              <legend id="teamLegend">Музыканты — 15 человек</legend>
+
+              <label class="range-control" for="totalMusicians">
+                <span class="control-label">
+                  <span>Общий состав</span>
+                  <output id="totalMusiciansOutput" for="totalMusicians">15</output>
+                </span>
+                <input id="totalMusicians" name="totalMusicians" type="range" min="1" max="100" step="1" value="15">
+                <span class="range-limits"><span>1</span><span>100</span></span>
+              </label>
+
+              <label class="range-control" for="leadMusicians">
+                <span class="control-label">
+                  <span>Ведущие музыканты</span>
+                  <output id="leadMusiciansOutput" for="leadMusicians">4</output>
+                </span>
+                <input id="leadMusicians" name="leadMusicians" type="range" min="1" max="15" step="1" value="4">
+                <span class="range-limits"><span>1</span><span>15</span></span>
+              </label>
+
+              <label class="range-control" for="leadFee">
+                <span class="control-label">
+                  <span>Гонорар ведущего</span>
+                  <output id="leadFeeOutput" for="leadFee">400 €</output>
+                </span>
+                <input id="leadFee" name="leadFee" type="range" min="90" max="1000" step="10" value="400">
+                <span class="range-limits"><span>90 €</span><span>1 000 €</span></span>
+              </label>
+
+              <label class="range-control" for="ensembleFee">
+                <span class="control-label">
+                  <span>Гонорар остальных</span>
+                  <output id="ensembleFeeOutput" for="ensembleFee">200 €</output>
+                </span>
+                <input id="ensembleFee" name="ensembleFee" type="range" min="90" max="300" step="5" value="200">
+                <span class="range-limits"><span>90 €</span><span>300 €</span></span>
+              </label>
+
+              <label class="select-control" for="musicianMode">
+                <span>Модель оформления</span>
+                <select id="musicianMode" name="musicianMode">
+                  <option value="invoice" selected>Invoice / autónomo</option>
+                  <option value="payroll">Payroll stress (+33,35%)</option>
+                </select>
+              </label>
+            </fieldset>
+
+            <fieldset class="control-group">
+              <legend>Дирижёры</legend>
+
+              <label class="range-control" for="principalConductorCount">
+                <span class="control-label">
+                  <span>Главный дирижёр</span>
+                  <output id="principalConductorCountOutput" for="principalConductorCount">0</output>
+                </span>
+                <input id="principalConductorCount" name="principalConductorCount" type="range" min="0" max="1" step="1" value="0">
+                <span class="range-limits"><span>0</span><span>1</span></span>
+              </label>
+
+              <label class="range-control" for="principalConductorFee">
+                <span class="control-label">
+                  <span>Гонорар главного</span>
+                  <output id="principalConductorFeeOutput" for="principalConductorFee">750 €</output>
+                </span>
+                <input id="principalConductorFee" name="principalConductorFee" type="range" min="750" max="7500" step="250" value="750">
+                <span class="range-limits"><span>750 €</span><span>7 500 €</span></span>
+              </label>
+
+              <label class="range-control" for="assistantConductorCount">
+                <span class="control-label">
+                  <span>Ассистенты дирижёра</span>
+                  <output id="assistantConductorCountOutput" for="assistantConductorCount">0</output>
+                </span>
+                <input id="assistantConductorCount" name="assistantConductorCount" type="range" min="0" max="2" step="1" value="0">
+                <span class="range-limits"><span>0</span><span>2</span></span>
+              </label>
+
+              <label class="range-control" for="assistantConductorFee">
+                <span class="control-label">
+                  <span>Гонорар ассистента</span>
+                  <output id="assistantConductorFeeOutput" for="assistantConductorFee">300 €</output>
+                </span>
+                <input id="assistantConductorFee" name="assistantConductorFee" type="range" min="300" max="1250" step="50" value="300">
+                <span class="range-limits"><span>300 €</span><span>1 250 €</span></span>
+              </label>
+
+              <label class="range-control" for="choralConductorCount">
+                <span class="control-label">
+                  <span>Хоровой дирижёр</span>
+                  <output id="choralConductorCountOutput" for="choralConductorCount">0</output>
+                </span>
+                <input id="choralConductorCount" name="choralConductorCount" type="range" min="0" max="1" step="1" value="0">
+                <span class="range-limits"><span>0</span><span>1</span></span>
+              </label>
+
+              <label class="range-control" for="choralConductorFee">
+                <span class="control-label">
+                  <span>Гонорар хорового</span>
+                  <output id="choralConductorFeeOutput" for="choralConductorFee">300 €</output>
+                </span>
+                <input id="choralConductorFee" name="choralConductorFee" type="range" min="300" max="1250" step="50" value="300">
+                <span class="range-limits"><span>300 €</span><span>1 250 €</span></span>
+              </label>
+            </fieldset>
+
+            <fieldset class="control-group">
+              <legend>Партнеры и налоги</legend>
+
+              <label class="range-control" for="tourShare">
+                <span class="control-label">
+                  <span>Продажи туркомпаний</span>
+                  <output id="tourShareOutput" for="tourShare">20%</output>
+                </span>
+                <input id="tourShare" name="tourShare" type="range" min="0" max="50" step="1" value="20">
+                <span class="range-limits"><span>0%</span><span>50%</span></span>
+              </label>
+
+              <label class="range-control" for="tourCommission">
+                <span class="control-label">
+                  <span>Комиссия туркомпаний</span>
+                  <output id="tourCommissionOutput" for="tourCommission">10%</output>
+                </span>
+                <input id="tourCommission" name="tourCommission" type="range" min="0" max="20" step="1" value="10">
+                <span class="range-limits"><span>0%</span><span>20%</span></span>
+              </label>
+
+              <label class="range-control" for="agentShare">
+                <span class="control-label">
+                  <span>Продажи агентов</span>
+                  <output id="agentShareOutput" for="agentShare">10%</output>
+                </span>
+                <input id="agentShare" name="agentShare" type="range" min="0" max="30" step="1" value="10">
+                <span class="range-limits"><span>0%</span><span>30%</span></span>
+              </label>
+
+              <label class="range-control" for="agentCommission">
+                <span class="control-label">
+                  <span>Комиссия агентов</span>
+                  <output id="agentCommissionOutput" for="agentCommission">5%</output>
+                </span>
+                <input id="agentCommission" name="agentCommission" type="range" min="0" max="15" step="1" value="5">
+                <span class="range-limits"><span>0%</span><span>15%</span></span>
+              </label>
+
+              <label class="range-control" for="catering">
+                <span class="control-label">
+                  <span>Кейтеринг на гостя</span>
+                  <output id="cateringOutput" for="catering">1,50 €</output>
+                </span>
+                <input id="catering" name="catering" type="range" min="0" max="5" step="0.25" value="1.5">
+                <span class="range-limits"><span>0 €</span><span>5 €</span></span>
+              </label>
+
+              <label class="select-control" for="taxMode">
+                <span>Налог на прибыль</span>
+                <select id="taxMode" name="taxMode">
+                  <option value="micro_2026" selected>Micro-company 2026: 19% / 21%</option>
+                  <option value="newco_15">Новая компания: 15%</option>
+                  <option value="general_25">Общий режим: 25%</option>
+                </select>
+              </label>
+            </fieldset>
+
+            <fieldset class="control-group control-group-wide">
+              <legend>Реклама</legend>
+              <div class="segmented" role="group" aria-label="Режим рекламного бюджета">
+                <button type="button" class="segment is-selected" data-ad-mode="recommended">Рекомендованный</button>
+                <button type="button" class="segment" data-ad-mode="custom">Вручную</button>
+              </div>
+              <label class="range-control" for="adBudget">
+                <span class="control-label">
+                  <span>Paid media на event</span>
+                  <output id="adBudgetOutput" for="adBudget">2 800 €</output>
+                </span>
+                <input id="adBudget" name="adBudget" type="range" min="0" max="12000" step="50" value="2800" disabled>
+                <span class="range-limits"><span>0 €</span><span>12 000 €</span></span>
+              </label>
+              <label class="toggle-control" for="adErrorFactor">
+                <span class="toggle-copy">
+                  <span>Коэффициент ошибки 1,5×</span>
+                  <small>Увеличивает расход без дополнительного рекламного эффекта</small>
+                </span>
+                <input id="adErrorFactor" name="adErrorFactor" type="checkbox">
+                <span class="toggle-track" aria-hidden="true"></span>
+              </label>
+            </fieldset>
+          </div>
+        </section>
+
+        <main id="main-content">
+          <section id="overview" class="page-section" aria-labelledby="overview-title">
+            <div class="section-heading">
+              <div>
+                <div class="section-kicker">01 / EXECUTIVE VIEW</div>
+                <h2 id="overview-title">Экономика выбранной конфигурации</h2>
+                <p>Все суммы в P&amp;L без IVA. Карточки и графики пересчитываются при изменении любого параметра.</p>
+              </div>
+              <div class="health-badge" id="healthBadge" role="status" aria-live="polite">
+                <span class="health-icon" aria-hidden="true"></span>
+                <span id="healthLabel">Пограничная конфигурация</span>
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <article class="kpi-card kpi-primary">
+                <div class="kpi-label">Выручка net / event</div>
+                <div class="kpi-value" id="kpiRevenue">0 €</div>
+                <div class="kpi-meta" id="kpiGross">0 € gross box office</div>
+              </article>
+              <article class="kpi-card">
+                <div class="kpi-label">Продано билетов</div>
+                <div class="kpi-value" id="kpiTickets">0</div>
+                <div class="kpi-meta" id="kpiSeatUtilization">0 из 0 мест</div>
+              </article>
+              <article class="kpi-card">
+                <div class="kpi-label">NPAT / event</div>
+                <div class="kpi-value" id="kpiNpat">0 €</div>
+                <div class="kpi-meta" id="kpiMonthlyNpat">0 € в месяц</div>
+              </article>
+              <article class="kpi-card">
+                <div class="kpi-label">Коэффициент K</div>
+                <div class="kpi-value" id="kpiCoefficient">0,00×</div>
+                <div class="kpi-meta">Цель: 1,15–2,50×</div>
+              </article>
+              <article class="kpi-card kpi-fund">
+                <div class="kpi-label">Фонд / месяц</div>
+                <div class="kpi-value" id="kpiFund">0 €</div>
+                <div class="kpi-meta">Сверх целевой прибыли K = 1,15</div>
+              </article>
+              <article class="kpi-card">
+                <div class="kpi-label">Безубыточность</div>
+                <div class="kpi-value" id="kpiBreakEven">—</div>
+                <div class="kpi-meta" id="kpiBreakEvenMeta">минимальная заполняемость</div>
+              </article>
+            </div>
+
+            <div class="insight-banner" id="insightBanner">
+              <div class="insight-mark" aria-hidden="true">i</div>
+              <p id="insightText">Расчет готов.</p>
+            </div>
+
+            <div class="dashboard-grid">
+              <article class="card span-7">
+                <div class="card-head">
+                  <div>
+                    <h3>Мост от выручки к чистой прибыли</h3>
+                    <p>€/event; расходы уменьшают net revenue до NPAT</p>
+                  </div>
+                </div>
+                <div class="chart-legend" id="waterfallLegend" aria-label="Легенда графика">
+                  <span><i class="legend-swatch swatch-blue"></i>Выручка</span>
+                  <span><i class="legend-swatch swatch-orange"></i>Расход</span>
+                  <span><i class="legend-swatch swatch-green"></i>Прибыль</span>
+                  <span><i class="legend-swatch swatch-red"></i>Убыток</span>
+                </div>
+                <div class="chart-stage chart-stage-lg" id="waterfallChart"></div>
+              </article>
+
+              <article class="card span-5">
+                <div class="card-head">
+                  <div>
+                    <h3>Структура расходов</h3>
+                    <p>Доля каждой категории в OPEX / event</p>
+                  </div>
+                </div>
+                <div class="chart-stage chart-stage-lg" id="expenseChart"></div>
+              </article>
+
+              <article class="card span-12">
+                <div class="card-head">
+                  <div>
+                    <h3>Месячный результат по пяти сценариям</h3>
+                    <p>NPAT и фонд; текущая конфигурация выделена контуром</p>
+                  </div>
+                </div>
+                <div class="chart-legend" aria-label="Легенда графика">
+                  <span><i class="legend-swatch swatch-blue"></i>NPAT</span>
+                  <span><i class="legend-swatch swatch-purple"></i>Фонд</span>
+                  <span><i class="legend-line"></i>Текущая конфигурация</span>
+                </div>
+                <div class="chart-stage chart-stage-md" id="scenarioChart"></div>
+              </article>
+            </div>
+          </section>
+
+          <section id="economics" class="page-section" aria-labelledby="economics-title">
+            <div class="section-heading">
+              <div>
+                <div class="section-kicker">02 / UNIT ECONOMICS</div>
+                <h2 id="economics-title">Аренда, билеты и команда</h2>
+                <p>Ключевые fixed и variable costs представлены отдельно; значения согласованы с P&amp;L.</p>
+              </div>
+            </div>
+
+            <div class="metric-strip">
+              <div><span>Аренда / event</span><strong id="metricVenue">0 €</strong></div>
+              <div><span>Артисты / event</span><strong id="metricMusicians">0 €</strong></div>
+              <div><span>Продакшн / event</span><strong id="metricProduction">0 €</strong></div>
+              <div><span>Маркетинг / event</span><strong id="metricMarketing">0 €</strong></div>
+            </div>
+
+            <div class="dashboard-grid">
+              <article class="card span-7">
+                <div class="card-head">
+                  <div>
+                    <h3>Цена билета × заполняемость</h3>
+                    <p>Коэффициент K при текущем зале, аренде, составе и частоте</p>
+                  </div>
+                </div>
+                <div class="heatmap-wrap">
+                  <div class="heatmap" id="priceOccupancyHeatmap"></div>
+                </div>
+                <div class="heat-legend" aria-label="Легенда heatmap">
+                  <span>Убыток</span>
+                  <div class="heat-gradient" aria-hidden="true"></div>
+                  <span>Устойчиво</span>
+                </div>
+              </article>
+
+              <article class="card span-5">
+                <div class="card-head">
+                  <div>
+                    <h3>Зарплатная модель</h3>
+                    <p id="salarySubtitle">15 музыкантов; дирижёры учитываются отдельно</p>
+                  </div>
+                </div>
+                <div class="salary-stack" aria-label="Разбивка выплат музыкантам">
+                  <div class="salary-segment salary-leads" id="leadSalarySegment">
+                    <span>Ведущие</span>
+                    <strong id="leadSalaryValue">0 €</strong>
+                    <small id="leadSalaryMeta">0 × 0 €</small>
+                  </div>
+                  <div class="salary-segment salary-ensemble" id="ensembleSalarySegment">
+                    <span>Ансамбль</span>
+                    <strong id="ensembleSalaryValue">0 €</strong>
+                    <small id="ensembleSalaryMeta">0 × 0 €</small>
+                  </div>
+                  <div class="salary-segment salary-principal" id="principalSalarySegment">
+                    <span>Главный дирижёр</span>
+                    <strong id="principalSalaryValue">0 €</strong>
+                    <small id="principalSalaryMeta">0 × 0 €</small>
+                  </div>
+                  <div class="salary-segment salary-assistant" id="assistantSalarySegment">
+                    <span>Ассистенты</span>
+                    <strong id="assistantSalaryValue">0 €</strong>
+                    <small id="assistantSalaryMeta">0 × 0 €</small>
+                  </div>
+                  <div class="salary-segment salary-choral" id="choralSalarySegment">
+                    <span>Хоровой дирижёр</span>
+                    <strong id="choralSalaryValue">0 €</strong>
+                    <small id="choralSalaryMeta">0 × 0 €</small>
+                  </div>
+                  <div class="salary-segment salary-social" id="socialSalarySegment">
+                    <span>Employer SS</span>
+                    <strong id="socialSalaryValue">0 €</strong>
+                    <small>только payroll stress</small>
+                  </div>
+                </div>
+                <dl class="definition-list">
+                  <div><dt>Общий состав</dt><dd id="totalMusiciansValue">15 человек</dd></div>
+                  <div><dt>Дирижёры</dt><dd id="totalConductorsValue">0 человек</dd></div>
+                  <div><dt>Месячная нагрузка</dt><dd id="monthlySalaryValue">0 €</dd></div>
+                  <div><dt>IRPF withholding 15%</dt><dd id="irpfWithholdingValue">0 €</dd></div>
+                </dl>
+              </article>
+
+              <article class="card span-12">
+                <div class="card-head">
+                  <div>
+                    <h3>Прибыль по вместимости и аренде</h3>
+                    <p>NPAT / event при текущей цене, заполняемости и структуре музыкантов</p>
+                  </div>
+                </div>
+                <div class="chart-legend" aria-label="Легенда графика">
+                  <span><i class="legend-line line-rent-2"></i>2 €/место</span>
+                  <span><i class="legend-line line-rent-10"></i>10 €/место</span>
+                  <span><i class="legend-line line-rent-20"></i>20 €/место</span>
+                  <span><i class="legend-line line-rent-35"></i>35 €/место</span>
+                  <span><i class="legend-dot dot-current"></i>Текущий зал</span>
+                </div>
+                <div class="chart-stage chart-stage-md" id="capacityChart"></div>
+              </article>
+            </div>
+          </section>
+
+          <section id="demand" class="page-section" aria-labelledby="demand-title">
+            <div class="section-heading">
+              <div>
+                <div class="section-kicker">03 / DEMAND &amp; MEDIA</div>
+                <h2 id="demand-title">Заполняемость и рекламный бюджет</h2>
+                <p>Paid media modeled как насыщаемая response curve; B2B/CRM uplift не считается автоматически.</p>
+              </div>
+            </div>
+
+            <div class="dashboard-grid">
+              <article class="card span-8">
+                <div class="card-head">
+                  <div>
+                    <h3>Реклама → прогноз paid-media occupancy</h3>
+                    <p>Левая шкала: заполняемость; правая шкала: NPAT / event</p>
+                  </div>
+                </div>
+                <div class="chart-legend" aria-label="Легенда графика">
+                  <span><i class="legend-line line-blue"></i>Paid-media occupancy</span>
+                  <span><i class="legend-line line-purple"></i>NPAT при response occupancy</span>
+                  <span><i class="legend-dot dot-current"></i>Текущий бюджет</span>
+                  <span><i class="legend-dot dot-optimal"></i>Математический optimum</span>
+                </div>
+                <div class="chart-stage chart-stage-lg" id="marketingChart"></div>
+              </article>
+
+              <article class="card span-4">
+                <div class="card-head">
+                  <div>
+                    <h3>Рекламное решение</h3>
+                    <p>Бюджет и пороги для текущего зала</p>
+                  </div>
+                </div>
+                <div class="decision-stack">
+                  <div class="decision-item">
+                    <span>Базовый бюджет</span>
+                    <strong id="decisionAdBase">0 €</strong>
+                  </div>
+                  <div class="decision-item">
+                    <span>Расход с коэффициентом</span>
+                    <strong id="decisionAdPlan">0 €</strong>
+                  </div>
+                  <div class="decision-item">
+                    <span>Математический optimum</span>
+                    <strong id="decisionAdOptimal">0 €</strong>
+                  </div>
+                  <div class="decision-item">
+                    <span>Paid-media occupancy</span>
+                    <strong id="decisionAdOccupancy">0%</strong>
+                  </div>
+                  <div class="decision-item">
+                    <span>Цена sold ticket</span>
+                    <strong id="decisionCostPerSale">0 €</strong>
+                  </div>
+                </div>
+                <div class="callout callout-warning">
+                  <strong>Контроль</strong>
+                  <p>Высокую заполняемость нельзя приписывать только paid media. Верхние сценарии требуют CRM, партнерских allotments и presale.</p>
+                </div>
+              </article>
+
+              <article class="card span-12">
+                <div class="card-head">
+                  <div>
+                    <h3>Пороговая заполняемость</h3>
+                    <p>Текущий зал при ценах 5–100 €: break-even K = 1,00 и target K = 1,15</p>
+                  </div>
+                </div>
+                <div class="chart-legend" aria-label="Легенда графика">
+                  <span><i class="legend-line line-orange"></i>Break-even</span>
+                  <span><i class="legend-line line-green"></i>Target 1,15×</span>
+                  <span><i class="legend-line line-dashed"></i>Максимум диапазона 100%</span>
+                </div>
+                <div class="chart-stage chart-stage-md" id="breakEvenChart"></div>
+              </article>
+            </div>
+          </section>
+
+          <section id="partners" class="page-section" aria-labelledby="partners-title">
+            <div class="section-heading">
+              <div>
+                <div class="section-kicker">04 / PARTNERS &amp; RESERVE</div>
+                <h2 id="partners-title">Партнерские кошельки и фонд</h2>
+                <p>Комиссии применяются только к sourced revenue; безопасный кошелек сохраняет K ≥ 1,15.</p>
+              </div>
+            </div>
+
+            <div class="partner-grid">
+              <article class="partner-card partner-tour">
+                <div class="partner-icon" aria-hidden="true">T</div>
+                <div>
+                  <span>Туристические компании</span>
+                  <strong id="partnerTourValue">0 €</strong>
+                  <small id="partnerTourMeta">0% продаж × 0%</small>
+                </div>
+              </article>
+              <article class="partner-card partner-agent">
+                <div class="partner-icon" aria-hidden="true">A</div>
+                <div>
+                  <span>Агенты</span>
+                  <strong id="partnerAgentValue">0 €</strong>
+                  <small id="partnerAgentMeta">0% продаж × 0%</small>
+                </div>
+              </article>
+              <article class="partner-card partner-catering">
+                <div class="partner-icon" aria-hidden="true">C</div>
+                <div>
+                  <span>Кейтеринг</span>
+                  <strong id="partnerCateringValue">0 €</strong>
+                  <small id="partnerCateringMeta">0 € × 0 гостей</small>
+                </div>
+              </article>
+              <article class="partner-card partner-safe">
+                <div class="partner-icon" aria-hidden="true">✓</div>
+                <div>
+                  <span>Safe wallet / event</span>
+                  <strong id="partnerSafeValue">0 €</strong>
+                  <small>максимум при K ≥ 1,15</small>
+                </div>
+              </article>
+            </div>
+
+            <div class="dashboard-grid">
+              <article class="card span-5">
+                <div class="card-head">
+                  <div>
+                    <h3>Использование safe wallet</h3>
+                    <p>Фактический партнерский бюджет против допустимого</p>
+                  </div>
+                </div>
+                <div class="gauge" id="partnerGauge">
+                  <svg viewBox="0 0 240 140" role="img" aria-labelledby="partnerGaugeTitle partnerGaugeDesc">
+                    <title id="partnerGaugeTitle">Использование безопасного партнерского бюджета</title>
+                    <desc id="partnerGaugeDesc">Доля фактического партнерского бюджета в максимально безопасном кошельке.</desc>
+                    <path class="gauge-track" d="M30 120 A90 90 0 0 1 210 120"></path>
+                    <path class="gauge-value" id="partnerGaugePath" d="M30 120 A90 90 0 0 1 210 120"></path>
+                    <text class="gauge-number" x="120" y="102" text-anchor="middle" id="partnerGaugeValue">0%</text>
+                    <text class="gauge-caption" x="120" y="126" text-anchor="middle">safe wallet использовано</text>
+                  </svg>
+                </div>
+                <div class="callout" id="partnerCallout">
+                  <strong id="partnerCalloutTitle">Проверка кошелька</strong>
+                  <p id="partnerCalloutText">Расчет готов.</p>
+                </div>
+              </article>
+
+              <article class="card span-7">
+                <div class="card-head">
+                  <div>
+                    <h3>Накопление фонда</h3>
+                    <p>12 месяцев при неизменной частоте и результатах</p>
+                  </div>
+                </div>
+                <div class="chart-legend" aria-label="Легенда графика">
+                  <span><i class="legend-line line-purple"></i>Кумулятивный фонд</span>
+                  <span><i class="legend-line line-green"></i>Кумулятивный NPAT</span>
+                </div>
+                <div class="chart-stage chart-stage-md" id="fundChart"></div>
+              </article>
+            </div>
+          </section>
+
+          <section id="taxes" class="page-section" aria-labelledby="taxes-title">
+            <div class="section-heading">
+              <div>
+                <div class="section-kicker">05 / SPAIN TAX LAYER</div>
+                <h2 id="taxes-title">Налоги и обязательные платежи</h2>
+                <p>IVA показывается как расчетный баланс, не как доход/расход P&amp;L. Налог на прибыль начисляется на annualized positive PBT.</p>
+              </div>
+            </div>
+
+            <div class="tax-grid">
+              <article class="tax-card">
+                <span>Output IVA</span>
+                <strong id="taxOutputVat">0 €</strong>
+                <small>10% внутри цены билета</small>
+              </article>
+              <article class="tax-card">
+                <span>Input IVA</span>
+                <strong id="taxInputVat">0 €</strong>
+                <small>модельный deductible input</small>
+              </article>
+              <article class="tax-card">
+                <span>IVA balance</span>
+                <strong id="taxVatBalance">0 €</strong>
+                <small>к уплате / возмещению</small>
+              </article>
+              <article class="tax-card">
+                <span>Corporate tax</span>
+                <strong id="taxCorporate">0 €</strong>
+                <small>на event</small>
+              </article>
+              <article class="tax-card">
+                <span>IRPF withheld</span>
+                <strong id="taxIrpf">0 €</strong>
+                <small>15%, если invoice</small>
+              </article>
+              <article class="tax-card">
+                <span>Employer SS</span>
+                <strong id="taxSocial">0 €</strong>
+                <small>только payroll stress</small>
+              </article>
+            </div>
+
+            <div class="dashboard-grid">
+              <article class="card span-7">
+                <div class="card-head">
+                  <div>
+                    <h3>Налог на прибыль по режимам</h3>
+                    <p>NPAT / event для текущей конфигурации</p>
+                  </div>
+                </div>
+                <div class="chart-stage chart-stage-md" id="taxModeChart"></div>
+              </article>
+
+              <article class="card span-5">
+                <div class="card-head">
+                  <div>
+                    <h3>Налоговая логика</h3>
+                    <p>База и применяемые ставки</p>
+                  </div>
+                </div>
+                <dl class="definition-list definition-list-lg">
+                  <div><dt>Ticket IVA</dt><dd>10% gross-inclusive</dd></div>
+                  <div><dt>Micro-company 2026</dt><dd>19% до 50 000 €; 21% выше</dd></div>
+                  <div><dt>New company</dt><dd>15% при выполнении условий</dd></div>
+                  <div><dt>General regime</dt><dd>25%</dd></div>
+                  <div><dt>SGAE</dt><dd>8,5% net ticket revenue</dd></div>
+                  <div><dt>Периодизация</dt><dd>annual tax / 12 / events</dd></div>
+                </dl>
+                <div class="callout callout-neutral">
+                  <strong>Граница модели</strong>
+                  <p>Фактический IVA credit, статус музыкантов, Social Security и право на льготный режим подтверждаются asesor/legal до договора.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section id="scenarios" class="page-section" aria-labelledby="scenarios-title">
+            <div class="section-heading">
+              <div>
+                <div class="section-kicker">06 / SCENARIO MATRIX</div>
+                <h2 id="scenarios-title">Пять операционных сценариев</h2>
+                <p>Сравнение входов и месячного результата; строки пересчитаны тем же расчетным ядром.</p>
+              </div>
+            </div>
+
+            <div class="table-shell">
+              <table id="scenarioTable">
+                <caption class="sr-only">Финансовое сравнение пяти сценариев</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Сценарий</th>
+                    <th scope="col">Зал</th>
+                    <th scope="col">Аренда</th>
+                    <th scope="col">Музыканты</th>
+                    <th scope="col">Билет</th>
+                    <th scope="col">Заполняемость</th>
+                    <th scope="col">Events</th>
+                    <th scope="col">Revenue / мес.</th>
+                    <th scope="col">NPAT / мес.</th>
+                    <th scope="col">Фонд / мес.</th>
+                    <th scope="col">K</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <div class="scenario-footer">
+              <div class="stat-block">
+                <span>Перебрано комбинаций</span>
+                <strong>386 305 920</strong>
+              </div>
+              <div class="stat-block">
+                <span>Позитивных с фондом</span>
+                <strong>26 396 960</strong>
+              </div>
+              <div class="stat-block">
+                <span>Доля позитивных</span>
+                <strong>6,83%</strong>
+              </div>
+              <div class="stat-block">
+                <span>Максимум полного grid</span>
+                <strong>1,94×</strong>
+              </div>
+            </div>
+          </section>
+
+          <section id="market" class="page-section market-section" aria-labelledby="market-title">
+            <div class="section-heading">
+              <div>
+                <div class="section-kicker">07 / MARKET RESEARCH</div>
+                <h2 id="market-title">Рынок Barcelona × Madrid и electronic-пилот</h2>
+                <p>Фактические данные 2024–2025 годов и отдельно обозначенные расчетные proxy. Денежная модель electronic — реалистично-пессимистичная, с IVA и стоимостью каналов.</p>
+              </div>
+              <div class="research-badge">
+                <span>Рекомендованный стиль</span>
+                <strong>Organic / Melodic House</strong>
+                <small>Mediterranean sound + live instrument</small>
+              </div>
+            </div>
+
+            <div class="market-kpi-grid" aria-label="Пять ключевых рыночных показателей">
+              <article class="market-kpi">
+                <span>Barcelona tourists · 2024</span>
+                <strong>15,60 млн</strong>
+                <small>Лучший tourism-led верх воронки</small>
+              </article>
+              <article class="market-kpi">
+                <span>Madrid visitors · 2024</span>
+                <strong>11,21 млн</strong>
+                <small>23,30 млн учтенных ночевок</small>
+              </article>
+              <article class="market-kpi">
+                <span>Cultural spectacles · Spain</span>
+                <strong>6,7%</strong>
+                <small>Не путать с 40% всех cultural activities</small>
+              </article>
+              <article class="market-kpi">
+                <span>Live ticket revenue · Madrid</span>
+                <strong>185 млн €</strong>
+                <small>Региональный benchmark, 2024</small>
+              </article>
+              <article class="market-kpi">
+                <span>Live ticket revenue · Catalonia</span>
+                <strong>139 млн €</strong>
+                <small>Региональный benchmark, 2024</small>
+              </article>
+            </div>
+
+            <div class="market-decision-strip">
+              <div>
+                <span>Старт</span>
+                <strong>Barcelona</strong>
+                <small>если модель tourism-led</small>
+              </div>
+              <div>
+                <span>Масштабирование</span>
+                <strong>Madrid</strong>
+                <small>locals + MICE + CRM</small>
+              </div>
+              <div>
+                <span>Первый продукт</span>
+                <strong>55–60 минут</strong>
+                <small>ранний вечер, language-light</small>
+              </div>
+              <div>
+                <span>Тест цены</span>
+                <strong>29 / 39 / 59 €</strong>
+                <small>early / standard / premium</small>
+              </div>
+            </div>
+
+            <div class="dashboard-grid">
+              <article class="card span-7">
+                <div class="card-head">
+                  <div>
+                    <h3>Масштаб спроса по городам</h3>
+                    <p>Млн человек/визитов; arrivals и residents — разные, неаддитивные базы</p>
+                  </div>
+                  <div class="legend legend-compact" aria-label="Легенда графика">
+                    <span><i class="legend-swatch swatch-blue"></i>Посетители</span>
+                    <span><i class="legend-swatch swatch-purple"></i>Жители</span>
+                  </div>
+                </div>
+                <div class="chart-stage chart-stage-md" id="marketCityScaleChart"></div>
+                <p class="chart-takeaway"><strong>Вывод:</strong> Barcelona дает на 39% больше visitor volume; Madrid — примерно вдвое большую local-базу.</p>
+              </article>
+
+              <article class="card span-5">
+                <div class="card-head">
+                  <div>
+                    <h3>Матрица привлекательности города</h3>
+                    <p>1–10; аналитическая оценка для запуска, не официальная статистика</p>
+                  </div>
+                </div>
+                <div class="matrix-wrap">
+                  <div id="marketCityHeatmap" class="research-heatmap city-score-heatmap" role="img" aria-label="Сравнение привлекательности Barcelona и Madrid"></div>
+                </div>
+                <div class="heat-legend">
+                  <span>Слабее</span>
+                  <i class="heat-scale heat-scale-blue" aria-hidden="true"></i>
+                  <span>Сильнее</span>
+                </div>
+              </article>
+
+              <article class="card span-12">
+                <div class="card-head">
+                  <div>
+                    <h3>Расчетный годовой reach по жанрам</h3>
+                    <p>Тыс. потенциальных участников; overlapping proxy, не продажи и не суммируется в TAM</p>
+                  </div>
+                  <div class="legend legend-compact" aria-label="Легенда графика">
+                    <span><i class="legend-swatch swatch-blue"></i>Barcelona</span>
+                    <span><i class="legend-swatch swatch-purple"></i>Madrid</span>
+                  </div>
+                </div>
+                <div class="chart-stage chart-stage-xl" id="marketGenreChart"></div>
+                <p class="chart-takeaway"><strong>Вывод:</strong> для tourism-led продукта сильнее Spanish cross-genre и live instruments + DJ; rock/indie велики, но зависят от имени артиста и плохо продаются туроператором.</p>
+              </article>
+
+              <article class="card span-7">
+                <div class="card-head">
+                  <div>
+                    <h3>Сезонность Barcelona</h3>
+                    <p>Ночевки в отелях по месяцам, млн; 2024</p>
+                  </div>
+                </div>
+                <div class="chart-stage chart-stage-md" id="marketSeasonalityChart"></div>
+                <p class="chart-takeaway"><strong>Вывод:</strong> основной туристический слот — апрель–октябрь; зимний период требует locals, MICE и более низкой частоты.</p>
+              </article>
+
+              <article class="card span-5">
+                <div class="card-head">
+                  <div>
+                    <h3>Net с билета по каналу</h3>
+                    <p>Retail 39 € с IVA; после комиссии и performance CAC, до show costs</p>
+                  </div>
+                </div>
+                <div class="chart-stage chart-stage-md" id="marketChannelChart"></div>
+                <p class="chart-takeaway"><strong>Вывод:</strong> OTA приемлем только с price uplift или bundle; guides/hotels экономически безопаснее при 10–12%.</p>
+              </article>
+
+              <article class="card span-12">
+                <div class="card-head">
+                  <div>
+                    <h3>Affinity: сегмент × жанр</h3>
+                    <p>1–5; экспертная гипотеза для приоритизации креативов и партнерских SKU</p>
+                  </div>
+                </div>
+                <div class="matrix-wrap matrix-wrap-wide">
+                  <div id="segmentGenreHeatmap" class="research-heatmap affinity-heatmap" role="img" aria-label="Соответствие аудиторных сегментов музыкальным жанрам"></div>
+                </div>
+                <div class="heat-legend">
+                  <span>Низкое соответствие</span>
+                  <i class="heat-scale heat-scale-purple" aria-hidden="true"></i>
+                  <span>Высокое соответствие</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="electronic-head">
+              <div>
+                <div class="section-kicker">ELECTRONIC / DOWNSIDE CASE</div>
+                <h3>Пессимистичный пересчет electronic-пилота</h3>
+                <p>DJ/producer + один live-инструмент; 120 мест; 16 shows за 8 недель; без headliner, бара и спонсорской выручки.</p>
+              </div>
+              <div class="segmented-control pilot-city-toggle" role="group" aria-label="Город electronic-пилота">
+                <button class="is-selected" type="button" data-market-city="barcelona">Barcelona</button>
+                <button type="button" data-market-city="madrid">Madrid</button>
+              </div>
+            </div>
+
+            <div class="pilot-summary-grid">
+              <article class="pilot-summary pilot-summary-risk">
+                <span>Barcelona · 40% paid occupancy</span>
+                <strong>−18 098 €</strong>
+                <small>Operating BE 64,8% · cash BE 84,4%</small>
+              </article>
+              <article class="pilot-summary pilot-summary-risk">
+                <span>Madrid · 35% paid occupancy</span>
+                <strong>−21 054 €</strong>
+                <small>Operating BE 67,3% · cash BE 87,1%</small>
+              </article>
+              <article class="pilot-summary">
+                <span>Lean show cost</span>
+                <strong>1 650–1 700 €</strong>
+                <small>на show, без launch cost</small>
+              </article>
+              <article class="pilot-summary">
+                <span>Launch cost</span>
+                <strong>8 000 €</strong>
+                <small>амортизация в pilot P&amp;L</small>
+              </article>
+            </div>
+
+            <div class="dashboard-grid">
+              <article class="card span-7">
+                <div class="card-head">
+                  <div>
+                    <h3>Прибыль пилота × заполняемость</h3>
+                    <p>Тыс. € за 16 shows; realized price BCN 31,50 €, Madrid 32,00 €</p>
+                  </div>
+                  <div class="legend legend-compact" aria-label="Легенда графика">
+                    <span><i class="legend-swatch swatch-blue"></i>Barcelona</span>
+                    <span><i class="legend-swatch swatch-purple"></i>Madrid</span>
+                  </div>
+                </div>
+                <div class="chart-stage chart-stage-md" id="electronicPilotChart"></div>
+                <p class="chart-takeaway"><strong>Вывод:</strong> даже 65–67% заполняемости покрывают только операционные расходы; launch cost требует 84–87% на всем пилоте.</p>
+              </article>
+
+              <article class="card span-5">
+                <div class="card-head">
+                  <div>
+                    <h3 id="electronicHeatmapTitle">Barcelona: цена × заполняемость</h3>
+                    <p>Результат 8-недельного пилота, тыс. €; красное = убыток</p>
+                  </div>
+                </div>
+                <div class="matrix-wrap">
+                  <div id="electronicPilotHeatmap" class="research-heatmap pilot-heatmap" role="img" aria-labelledby="electronicHeatmapTitle"></div>
+                </div>
+                <div class="heat-legend">
+                  <span>Убыток</span>
+                  <i class="heat-scale heat-scale-diverging" aria-hidden="true"></i>
+                  <span>Прибыль</span>
+                </div>
+              </article>
+
+              <article class="card span-12 format-card">
+                <div class="card-head">
+                  <div>
+                    <h3>Что именно запускать в electronic</h3>
+                    <p>Продуктовая рамка, уменьшающая прямую конкуренцию с клубами</p>
+                  </div>
+                </div>
+                <div class="format-grid">
+                  <div>
+                    <span>Стиль</span>
+                    <strong>Organic / Melodic House</strong>
+                    <small>Balearic / Mediterranean palette; 115–122 BPM</small>
+                  </div>
+                  <div>
+                    <span>Live-слой</span>
+                    <strong>Violin / cello / sax / percussion</strong>
+                    <small>один инструмент в пилоте, не ансамбль 3–5 человек</small>
+                  </div>
+                  <div>
+                    <span>Формат</span>
+                    <strong>Concert-first, 55–60 мин</strong>
+                    <small>18:30–22:00; reserved seating + optional drink</small>
+                  </div>
+                  <div>
+                    <span>Не запускать первым</span>
+                    <strong>Hard techno / generic tech-house</strong>
+                    <small>высокая club competition, низкий tour-operator fit</small>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="formula-grid market-formulas">
+              <article class="formula-card">
+                <span>09</span>
+                <h3>Tourist spectacle pool</h3>
+                <code>Pool = visitors × 6,7%</code>
+                <small>National international-trip proxy</small>
+              </article>
+              <article class="formula-card">
+                <span>10</span>
+                <h3>Resident reach proxy</h3>
+                <code>Reach = population 15+ × visit rate</code>
+                <small>32,1% current · 9,7% classical</small>
+              </article>
+              <article class="formula-card">
+                <span>11</span>
+                <h3>Net ticket by channel</h3>
+                <code>Net = P/1,10 − fee×P − CAC</code>
+                <small>Fee считается от gross retail</small>
+              </article>
+              <article class="formula-card">
+                <span>12</span>
+                <h3>Weighted net ticket</h3>
+                <code>WNT = Σ(channel share × channel net)</code>
+                <small>Доли каналов должны давать 100%</small>
+              </article>
+              <article class="formula-card">
+                <span>13</span>
+                <h3>Pilot P&amp;L</h3>
+                <code>Profit = C×S×O×WNT − S×ShowCost − Launch</code>
+                <small>Без бара и sponsor revenue</small>
+              </article>
+              <article class="formula-card">
+                <span>14</span>
+                <h3>Operating break-even</h3>
+                <code>BE = ShowCost / (C × WNT)</code>
+                <small>Cash BE добавляет Launch / S</small>
+              </article>
+              <article class="formula-card">
+                <span>15</span>
+                <h3>City launch score</h3>
+                <code>Score = Σ(weight × normalized factor)</code>
+                <small>Decision model, не официальная метрика</small>
+              </article>
+              <article class="formula-card">
+                <span>16</span>
+                <h3>Genre reach</h3>
+                <code>Low / base / high scenario</code>
+                <small>Overlapping pools; не складывать</small>
+              </article>
+            </div>
+
+            <div class="research-notes">
+              <strong>Граница фактов и допущений.</strong>
+              <p><b>Факты:</b> visitor volume, nights, tourist profile, national cultural participation, regional live-ticket revenue. <b>Расчеты:</b> genre reach, affinity 1–5, city score 1–10, channel net и pilot P&amp;L. City datasets различаются по accommodation universe; региональная live-выручка не является city revenue.</p>
+            </div>
+
+            <div class="sources market-sources">
+              <h3>Источники рыночного блока</h3>
+              <div class="source-grid">
+                <a href="https://observatoriturisme.barcelona/wp-content/uploads/2026/01/2024_IAT_OTB.pdf" target="_blank" rel="noreferrer">
+                  <span>M1</span><strong>OTB Barcelona</strong><small>Annual report 2024</small>
+                </a>
+                <a href="https://ajuntament.barcelona.cat/turisme/en/latest-news/news/average-travel-expenditure-has-increased-by-7-3-compared-to-2023-reaching-e1175-27-per-person-1506356" target="_blank" rel="noreferrer">
+                  <span>M2</span><strong>Barcelona City Council</strong><small>Tourist profile 2024</small>
+                </a>
+                <a href="https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Noticias/Madrid-firma-su-mejor-ano-turistico-y-refuerza-su-proyeccion-internacional-de-cara-a-2025/" target="_blank" rel="noreferrer">
+                  <span>M3</span><strong>Ayuntamiento Madrid</strong><small>Tourism year 2024</small>
+                </a>
+                <a href="https://www.cultura.gob.es/dam/jcr%3A463043db-a54c-4d36-8cc4-90a04d512691/nota-resumen-turismo-cultural.pdf" target="_blank" rel="noreferrer">
+                  <span>M4</span><strong>Ministerio de Cultura</strong><small>Cultural tourism 2024</small>
+                </a>
+                <a href="https://www.cultura.gob.es/dam/jcr%3A86572f1d-ab4a-422b-8c68-ce1604d4cf5e/sintesis-de-resultados-2024-2025.pdf" target="_blank" rel="noreferrer">
+                  <span>M5</span><strong>Ministerio de Cultura</strong><small>Cultural habits 2024–2025</small>
+                </a>
+                <a href="https://portaldelamusicaenvivo.com/la-musica-en-vivo-en-espana-factura-mas-de-725-millones-de-euros-en-2024-la-mayor-cifra-jamas-registrada-por-tercer-ano-consecutivo/" target="_blank" rel="noreferrer">
+                  <span>M6</span><strong>APM</strong><small>Live music revenue 2024</small>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <section id="methodology" class="page-section" aria-labelledby="methodology-title">
+            <div class="section-heading">
+              <div>
+                <div class="section-kicker">08 / MODEL AUDIT</div>
+                <h2 id="methodology-title">Формулы, определения и источники</h2>
+                <p>Каждый показатель интерфейса воспроизводится из формул ниже; коммерческие допущения отделены от налоговых ставок.</p>
+              </div>
+            </div>
+
+            <div class="formula-grid">
+              <article class="formula-card">
+                <span>01</span>
+                <h3>Билеты и выручка</h3>
+                <code>Q = round(C × O)</code>
+                <code>Rnet = Q × P / 1,10</code>
+              </article>
+              <article class="formula-card">
+                <span>02</span>
+                <h3>Аренда</h3>
+                <code>Venue = C × rent</code>
+                <code>Rent / sold = rent / O</code>
+              </article>
+              <article class="formula-card">
+                <span>03</span>
+                <h3>Музыканты</h3>
+                <code>Lead = N × F</code>
+                <code>Ensemble = (T − N) × E</code>
+                <code>Conductors = Σ(count × fee)</code>
+              </article>
+              <article class="formula-card">
+                <span>04</span>
+                <h3>Продакшн</h3>
+                <code>350 + 1,50C + 50×max(T−5;0)</code>
+                <code>Overhead = 900 / M</code>
+              </article>
+              <article class="formula-card">
+                <span>05</span>
+                <h3>Прибыль</h3>
+                <code>PBT = Rnet − OPEX</code>
+                <code>NPAT = PBT − Tax</code>
+              </article>
+              <article class="formula-card">
+                <span>06</span>
+                <h3>Коэффициент</h3>
+                <code>K = Rnet / all-in cost</code>
+                <code>Target: 1,15–2,50×</code>
+              </article>
+              <article class="formula-card">
+                <span>07</span>
+                <h3>Фонд</h3>
+                <code>Fund = max(0; NPAT − 0,15 × cost)</code>
+                <code>Распределение after-tax</code>
+              </article>
+              <article class="formula-card">
+                <span>08</span>
+                <h3>Paid media</h3>
+                <code>O(A)=45%+30%(1−e^(−A/2,5C))</code>
+                <code>Expense=Aplan × error (1,0 или 1,5)</code>
+              </article>
+            </div>
+
+            <div class="dashboard-grid">
+              <article class="card span-7">
+                <div class="card-head">
+                  <div>
+                    <h3>Определения затрат</h3>
+                    <p>Все значения на один event, если не указано иначе</p>
+                  </div>
+                </div>
+                <div class="table-shell table-shell-inline">
+                  <table>
+                    <thead>
+                      <tr><th>Категория</th><th>Формула / ставка</th><th>Статус</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>SGAE</td><td>8,5% net ticket revenue</td><td>Консервативная тарифная база</td></tr>
+                      <tr><td>Ticketing</td><td>3% net ticket revenue</td><td>Допущение</td></tr>
+                      <tr><td>Refund reserve</td><td>2% net ticket revenue</td><td>Допущение</td></tr>
+                      <tr><td>Кейтеринг</td><td>€/фактический посетитель</td><td>Переменный кошелек</td></tr>
+                      <tr><td>Fixed overhead</td><td>900 € / events в месяц</td><td>Плановое допущение</td></tr>
+                      <tr><td>Sponsor revenue</td><td>0 €</td><td>Только подписанный net contract</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+
+              <article class="card span-5">
+                <div class="card-head">
+                  <div>
+                    <h3>Контроль модели</h3>
+                    <p>Автоматические проверки на каждом пересчете</p>
+                  </div>
+                </div>
+                <ul class="check-list">
+                  <li><span>✓</span> Revenue = OPEX + Tax + NPAT</li>
+                  <li><span>✓</span> Gross = net ticket revenue + output IVA</li>
+                  <li><span>✓</span> Fund ≥ 0 и возникает только сверх K = 1,15</li>
+                  <li><span>✓</span> Общий состав находится в диапазоне 1–100</li>
+                  <li><span>✓</span> Ведущие 3–min(15, общий состав)</li>
+                  <li><span>✓</span> Все видимые графики используют одно расчетное ядро</li>
+                </ul>
+              </article>
+            </div>
+
+            <div class="sources">
+              <h3>Нормативные источники</h3>
+              <div class="source-grid">
+                <a href="https://sede.agenciatributaria.gob.es/Sede/impuesto-sobre-sociedades/que-base-imponible-se-determina-sociedades/tipo-gravamen.html" target="_blank" rel="noreferrer">
+                  <span>S1</span><strong>Agencia Tributaria</strong><small>Impuesto sobre Sociedades 2026</small>
+                </a>
+                <a href="https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/IVA_reperc/Tipos_IVA_2026.pdf" target="_blank" rel="noreferrer">
+                  <span>S2</span><strong>Agencia Tributaria</strong><small>Tipos impositivos IVA 2026</small>
+                </a>
+                <a href="https://sede.agenciatributaria.gob.es/Sede/iva/iva-repercutido-clientes/tipos-impositivos-iva/10-interpretes-artistas-directores-tecnicos.html" target="_blank" rel="noreferrer">
+                  <span>S3</span><strong>Agencia Tributaria</strong><small>IVA 10%: intérpretes y artistas</small>
+                </a>
+                <a href="https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores/36537" target="_blank" rel="noreferrer">
+                  <span>S4</span><strong>Seguridad Social</strong><small>Tipos de cotización</small>
+                </a>
+                <a href="https://www.sgae.es/licencias/autorizaciones-y-tarifas/" target="_blank" rel="noreferrer">
+                  <span>S5</span><strong>SGAE</strong><small>Licencias y tarifas</small>
+                </a>
+                <a href="https://sede.madrid.es/portal/site/tramites/menuitem.62876cb64654a55e2dbd7003a8a409a0/" target="_blank" rel="noreferrer">
+                  <span>S6</span><strong>Ayuntamiento de Madrid</strong><small>Licencias temporales</small>
+                </a>
+              </div>
+            </div>
+
+            <footer class="app-footer">
+              <div>
+                <strong>Madrid Concert Model v4.0</strong>
+                <span>Planning model · EUR · Madrid · 27 июня 2026</span>
+              </div>
+              <p>Не является юридическим, налоговым или инвестиционным заключением. Договоры, лицензии, IVA treatment и статус исполнителей подтверждаются профильными специалистами.</p>
+            </footer>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
